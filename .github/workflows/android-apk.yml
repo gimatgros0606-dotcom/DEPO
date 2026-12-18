@@ -34,9 +34,12 @@ jobs:
       - name: Initialize Capacitor and add Android platform
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "DEPO" "com.depo.offline" --web-dir=www
           npx cap add android
+          if [ -f "icon.png" ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#0f172a' --iconBackgroundColorDark '#0f172a'
+          fi
           npx cap copy android
 
       - name: Build Debug APK
