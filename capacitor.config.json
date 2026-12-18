@@ -1,0 +1,11 @@
+{
+  "appId": "com.depo.offline",
+  "appName": "DEPO",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
